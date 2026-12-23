@@ -1,13 +1,10 @@
-# DaikinHA
+# Daikin One Local
 
 A Home Assistant custom integration for Daikin One+, Daikin One Touch and Amana smart thermostats. It talks to the thermostat's Local API over your LAN.
 
 It exists because the official Daikin integration and the Daikin HACS integrations target the older WiFi adapters (`/aircon/*` endpoints). The One+ thermostat exposes a different REST API (`/query/info`, `/control`), which this integration uses.
 
 API reference: https://daikinac.com/dakin-one-local-api
-
-> [!IMPORTANT]
-> This project is an independent, open-source community integration and is not affiliated with, authorized, maintained, or endorsed by Daikin Comfort Technologies or any of its affiliates. Use this integration at your own risk. 
 
 ## Features
 
@@ -36,10 +33,12 @@ Local API is off by default. Turn it on at the thermostat: Settings, Wi-Fi, Loca
 1. Copy `custom_components/daikin_one_local` into your Home Assistant config folder, so you end up with `config/custom_components/daikin_one_local/manifest.json`. For a Docker install, the config folder is the host directory mapped to `/config`.
 2. Restart Home Assistant.
 
-**HACS**:
+**Marketplace** (Home Assistant 2026.11 or newer):
 
-1. In HACS, open the menu, choose Custom repositories, and add `https://github.com/K1ngw1ng/DaikinHA` with type Integration.
-2. Install Daikin One Local and restart Home Assistant.
+1. Go to Settings, Marketplace, select Add from link, and enter `https://github.com/K1ngw1ng/DaikinHA`.
+2. Select Install, confirm the version, and restart Home Assistant if a repair asks for it.
+
+On older versions, add the same address in HACS as a custom repository with type Integration.
 
 ## Set up
 
@@ -67,9 +66,15 @@ From a Docker host, run the same command inside the container with `docker exec 
 - Dry mode uses the cool setpoint. The documentation does not say which setpoint applies.
 - Zones without a thermostat are not supported by Local API v1.0. Goodman Smart Thermostats and Daikin One Lite are not supported.
 
+If something fails to load, the Home Assistant log is the first place to look:
+
+```
+docker logs <container> 2>&1 | grep -i daikin_one_local
+```
+
 ## Development
 
-`tests/test_client.py` runs the API client against a mock thermostat
+`tests/test_client.py` runs the API client against a mock thermostat:
 
 ```
 pip install aiohttp
