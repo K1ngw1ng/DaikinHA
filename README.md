@@ -2,6 +2,8 @@
 
 A Home Assistant custom integration for Daikin One+, Daikin One Touch and Amana smart thermostats. It talks to the thermostat's Local API over your LAN.
 
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=K1ngw1ng&repository=DaikinHA&category=integration)
+
 It exists because the official Daikin integration and the Daikin HACS integrations target the older WiFi adapters (`/aircon/*` endpoints). The One+ thermostat exposes a different REST API (`/query/info`, `/control`), which this integration uses.
 
 API reference: https://daikinac.com/dakin-one-local-api
@@ -21,7 +23,7 @@ API reference: https://daikinac.com/dakin-one-local-api
 
 ## Requirements
 
-- Home Assistant 2024.11 or newer.
+- Home Assistant 2025.3 or newer.
 - A thermostat on the latest firmware with Local API switched on.
 
 Local API is off by default. Turn it on at the thermostat: Settings, Wi-Fi, Local API, ON. It cannot be enabled from the app.
